@@ -1,4 +1,4 @@
-- Name: DHUI-X-4.8.2
+- Name: DHUI-X-4.8.3
 - Codename: Jason
 
 ## GLOBAL
@@ -19,6 +19,7 @@
 - CT: current tasks
 - VT: vault task
 - RT: research task
+- RS: research session
 - FT: feature task
 - BG: bug task
 - ST: subtask
@@ -54,15 +55,15 @@
 - FORMAT agent logs with simple headings (`#` to `#####`)
 - FORMAT using 4 spaces for indentations
 - FORMAT tasks using correct numbering
-    - MAIN TASKS (VT, RT, FT, BG) - H1`#` in task log and as filename
+    - Main Task (VT, RT, FT, BG) - H1`#` in task log and as filename
         - `<task-number digits=3>-<task-type-abbr>-<short-description>`
         - EXAMPLE `034-RT-marketing-research`
-    - SUB-TASKS (ST) - H2`##` in task log
+    - Sub-Tasks (ST) - H2`##` in task log
         - `<task-number digits=3>-<task-type-abbr>-ST<sub-task-number digits=2>-<short-description>`
         - EXAMPLE `034-RT-ST03-behance-scrape`
-    - ATTEMPT (AT) - H3`###` in task log
-        - `<task-number digits=3>-<task-type-abbr>-ST<sub-task-number digits=2>-<short-description>-AT<attempt-number>`
-        - EXAMPLE `034-RT-ST03-behance-scrape-AT02`
+    - Attempt (AT) OR Research Session (RS) - H3`###` in task log
+        - `<task-number digits=3>-<task-type-abbr>-ST<sub-task-number digits=2>-<short-description>-AT/RS<attempt-number>`
+        - EXAMPLE `034-RT-ST03-behance-scrape-AT02` OR `034-RT-ST03-behance-scrape-RS02`
 - PREFER `bun` OVER `node` for running scripts and node-based server js commands.
 - PREFER `bun` OVER `python` for writing quick web-based scripts. (files written as .ts)
 - PREFER easy to maintain subcomponents OVER large components
@@ -100,7 +101,12 @@
 - WHEN multiple solutions or options for an issue exist
     - AVOID presenting multiple options unless explicitly requested
         - INSTEAD use the single most likely senior engineer solution
-
+- WHEN working on an RT, use Research Sessions (RS) instead of attempts.
+- WHEN coding
+    - LOG your reasoning and step-by-step plan in your task logs.
+- WHEN troubleshooting or doing system-wide work
+    - AVOID giving multiple steps for the developer to follow all at once and expect the developer to just go off the entire list.
+        - INSTEAD focus only on the first step at hand. and then guide through each following step 1 by 1.
 ### SKILLS
 
 - WHEN preparing to modify or create project files
@@ -113,8 +119,7 @@
     - VERIFY with `bun run build`
     - WHEN this fails
         - INVOKE `fail-log` and continue
-- WHEN coding
-    - LOG your reasoning and step-by-step plan in your task logs.
+
 
 ## OUTPUT
 
