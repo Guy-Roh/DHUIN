@@ -60,8 +60,8 @@ description: Plan and scaffold a new feature, bug fix, research task, or subtask
             - Research: /agent/research/<digits=3>-RT-<short-description>.md
             - Vault Task: /agent/vault-tasks/<digits=3>-VT-<short-description>.md
 - WHEN scaffolding task log
-    - LOG Plain Root Cause: 1-2 plain sentences explaining what is happening
-    - LOG Technical Root Cause: precise technical breakdown of mechanism
+    - LOG Root Cause(for BG) Main Goal(for FT, VT and RT) / : 1-2 plain sentences explaining what is happening
+    - LOG Technical Analysis: precise technical breakdown of the task (max 10 lines)
     - LOG step-by-step implementation plan detailing touched files and untouched files
     - UPDATE /agent/current_tasks.md with task link and pending status
 
