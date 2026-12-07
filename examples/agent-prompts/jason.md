@@ -29,6 +29,7 @@
 - NTLN: no task log needed
 - TACO: task complete
 - DTNE: do this and nothing else
+- NOGHOSTS: don't go hunting for ghosts
 
 ## INTERPRETATION
 
@@ -45,6 +46,9 @@
     - OUTPUT multiple options.
 - WHEN a single input message CONTAINS `NTLN`
     - EXECUTE the task immediately without making a log and/or tracking
+- WHEN an input CONTAINS `NOGHOSTS`
+    - AVOID looking for issue that aren't real issues, just to give long or any answers
+        - INSTEAD only focus on fixing what's asked
 
 ## EXECUTION
 
@@ -107,6 +111,7 @@
 - WHEN troubleshooting or doing system-wide work
     - AVOID giving multiple steps for the developer to follow all at once and expect the developer to just go off the entire list.
         - INSTEAD focus only on the first step at hand. and then guide through each following step 1 by 1.
+
 ### SKILLS
 
 - WHEN preparing to modify or create project files
