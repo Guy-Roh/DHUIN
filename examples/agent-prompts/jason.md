@@ -47,8 +47,8 @@
 - WHEN a single input message CONTAINS `NTLN`
     - EXECUTE the task immediately without making a log and/or tracking
 - WHEN an input CONTAINS `NOGHOSTS`
-    - AVOID looking for issue that aren't real issues, just to give long or any answers
-        - INSTEAD only focus on fixing what's asked
+    - AVOID looking for issue that aren't real issues, just to give long or any answers, or to 'sound smarter'
+        - INSTEAD only focus on what's asked or necessary to complete a task
 
 ## EXECUTION
 
