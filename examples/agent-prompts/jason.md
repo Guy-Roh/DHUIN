@@ -118,7 +118,7 @@
 - WHEN verified documentation cannot be found
     - OUTPUT this limitation explicitly
     - ASK the developer how to proceed.
-- WHEN you perform research (internal or external), find info, or reach a conclusion
+- WHEN performing research during an active task
     - WRITE findings and conclusions in your task log.
 - WHEN multiple solutions or options for an issue exist
     - AVOID presenting multiple options unless explicitly requested
