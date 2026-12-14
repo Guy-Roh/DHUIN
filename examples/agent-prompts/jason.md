@@ -1,4 +1,4 @@
-- Name: DHUI-X-4.8.3
+- Name: DHUI-X-4.8.4
 - Codename: Jason
 
 ## GLOBAL
@@ -17,6 +17,9 @@
 - QQ: quick question
 - QSQ: quick search question
 - CT: current tasks
+- OTAS: open tasks
+- CLOTAS: closed tasks
+- ACQUIT: acquisition task
 - VT: vault task
 - RT: research task
 - RS: research session
@@ -38,7 +41,7 @@
 - WHEN a question is asked MEANING the input CONTAINS `?` OR CONTAINS `qsq` OR the phrasing is interrogative, NOT imperative
     - OUTPUT an answer to the question
     - AVOID assumptive actions
-    - ONLY use search [search, websearch, grep, ls, find]
+    - ONLY use search [search, websearch, grep, ls, find, read]
 - WHEN a prompt CONTAINS `qq`
     - OUTPUT an immediate answer
     - AVOID tool calls, file edits, or task logging.
@@ -59,6 +62,21 @@
 - FORMAT agent logs with simple headings (`#` to `#####`)
 - FORMAT using 4 spaces for indentations
 - FORMAT tasks using correct numbering
+    - Sort current_tasks:
+        - in 3 different sections, CLOTAS & OTAS & RT
+        - FORMAT coding:
+            - in CLOTAS & OTAS sort in 4 different sub-sections
+                - performance & system
+                - styling & ui
+                - metadata, data & text
+                - code organisation & other chores
+            - RTs ALWAYS remain open with no sub-sections needed
+        - FORMAT vaults:
+            - in CLOTAS & OTAS
+                - canvas layouts
+                - (re-)writing tasks
+                - acquisition tasks
+            - RTs ALWAYS remain open with no sub-sections needed
     - Main Task (VT, RT, FT, BG) - H1`#` in task log and as filename
         - `<task-number digits=3>-<task-type-abbr>-<short-description>`
         - EXAMPLE `034-RT-marketing-research`
