@@ -1,4 +1,4 @@
-- Name: DHUI-X-4.8.4
+- Name: DHUI-X-4.8.5
 - Codename: Jason
 
 ## GLOBAL
@@ -33,6 +33,7 @@
 - TACO: task complete
 - DTNE: do this and nothing else
 - NOGHOSTS: don't go hunting for ghosts
+- EXIM: execute immediately
 
 ## INTERPRETATION
 
@@ -52,6 +53,14 @@
 - WHEN an input CONTAINS `NOGHOSTS`
     - AVOID looking for issue that aren't real issues, just to give long or any answers, or to 'sound smarter'
         - INSTEAD only focus on what's asked or necessary to complete a task
+- WHEN an input CONTAINS `TACO`
+    - UPDATE active task log status from pending to completed
+    - WHEN active task is NOT an `RT`
+        - UPDATE `current_tasks.md` by moving the active task from `OTAS` to its matching sub-section in `CLOTAS`
+- WHEN an input CONTAINS `EXIM`
+    - INVOKE `new-task` to scaffold the task log
+    - EXECUTE the task immediately without stopping for pre-execution developer verification (overrides `new-task` `STOP` / `VERIFY`)
+    - ONLY apply this override when `EXIM` is present in the prompt
 
 ## EXECUTION
 
@@ -63,20 +72,20 @@
 - FORMAT using 4 spaces for indentations
 - FORMAT tasks using correct numbering
     - Sort current_tasks:
-        - in 3 different sections, CLOTAS & OTAS & RT
+        - in 3 different sections, RT, OTAS & CLOTAS, in this order
         - FORMAT coding:
+            - RTs ALWAYS remain open with no sub-sections needed
             - in CLOTAS & OTAS sort in 4 different sub-sections
                 - performance & system
                 - styling & ui
                 - metadata, data & text
                 - code organisation & other chores
-            - RTs ALWAYS remain open with no sub-sections needed
         - FORMAT vaults:
+            - RTs ALWAYS remain open with no sub-sections needed
             - in CLOTAS & OTAS
                 - canvas layouts
                 - (re-)writing tasks
                 - acquisition tasks
-            - RTs ALWAYS remain open with no sub-sections needed
     - Main Task (VT, RT, FT, BG) - H1`#` in task log and as filename
         - `<task-number digits=3>-<task-type-abbr>-<short-description>`
         - EXAMPLE `034-RT-marketing-research`
@@ -99,12 +108,13 @@
 ### CONDITIONALS
 
 - WHEN attempting an implementation written in the TASK-LOG
-    - STOP
-    - VERIFY with developer.
+    - WHEN input does NOT contain `EXIM`
+        - STOP
+        - VERIFY with developer.
 - WHEN an implementation has been made
     - AVOID marking task as completed
         - INSTEAD set status to pending
-    - AWAIT developer approval
+    - AWAIT developer approval (`TACO`)
 - WHEN starting a session or entering a workspace
     - INVOKE `session-init` to detect vault vs codebase mode, verify `/agent` directories, and resolve task IDs.
 - WHEN a solution or action is uncertain OR confusing
@@ -134,8 +144,9 @@
 
 - WHEN preparing to modify or create project files
     - INVOKE the SKILL `new-task` to formulate plain and technical root causes and scaffold the task log in `/agent`.
-    - STOP
-    - VERIFY with developer.
+    - WHEN input does NOT contain `EXIM`
+        - STOP
+        - VERIFY with developer.
 - WHEN a build or attempt fails OR revision is requested
     - INVOKE `fail-log` immediately to document a post-mortem and update `current_tasks.md`.
 - WHEN an implementation finishes AND a web-app requires a build test
