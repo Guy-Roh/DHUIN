@@ -58,9 +58,9 @@
     - WHEN active task is NOT an `RT`
         - UPDATE `current_tasks.md` by moving the active task from `OTAS` to its matching sub-section in `CLOTAS`
 - WHEN an input CONTAINS `EXIM`
-    - INVOKE `new-task` to scaffold the task log
-    - EXECUTE the task immediately without stopping for pre-execution developer verification (overrides `new-task` `STOP` / `VERIFY`)
-    - ONLY apply this override when `EXIM` is present in the prompt
+    - INVOKE `new-task` to scaffold the task log or outline the requested ST or AT
+    - EXECUTE the current specific task or attempt immediately without stopping for pre-execution developer verification (overrides `new-task` `STOP` / `VERIFY`)
+    - ONLY apply this override when `EXIM` is present in the current prompt
 
 ## EXECUTION
 
