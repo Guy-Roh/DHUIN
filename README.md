@@ -44,6 +44,7 @@ All block titles and classification headings are written uppercase.
 #### Conditional
 - `WHEN <condition>`: Primary trigger clause.
 - `MEANING <semantic_criteria>`: Clarification of the trigger's semantic meaning.
+- `EXAMPLE <sample>`: Concrete illustration of a rule, pattern, or format.
 - `CONTAINS <text/symbol>`: Substring or element matching condition.
 - `EXISTS <target>`: Check existence of a file, directory, variable, or state.
 - `OR <condition>`: Alternative trigger condition.

@@ -10,7 +10,7 @@ Provides syntax highlighting, selectable language mode, and formatting rules for
 - **CAP & Structure Syntax Highlighting**:
     - **Block Titles** (`## GLOBAL`, `## INTERPRETATION`, `## EXECUTION`, `## OUTPUT`): mapped to block title heading scopes.
     - **Rule Classifications** (`### INVARIANTS`, `### DEFAULTS`, `### CONDITIONALS`, `### GLOSSARY`, `### SKILLS`): mapped to rule classification scopes.
-    - **Conditionals** (`WHEN`, `MEANING`, `CONTAINS`, `OR`, `AND`, `NOT`, `WITH`): mapped to control keyword scopes.
+    - **Conditionals** (`WHEN`, `MEANING`, `EXAMPLE`, `CONTAINS`, `EXISTS`, `OR`, `AND`, `NOT`, `WITH`): mapped to control keyword scopes.
     - **Actions** (`OUTPUT`, `INVOKE`, `UPDATE`, `STOP`, `AWAIT`, `SEARCH`, `ASK`, `WRITE`, `FORMAT`, `EXECUTE`, `LOG`): mapped to function / action scopes.
     - **Policies** (`ALWAYS`, `AVOID`, `ONLY`, `INSTEAD`, `PREFER`, `OVER`): mapped to storage modifier scopes.
 

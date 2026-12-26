@@ -58,7 +58,7 @@
             }
         },
         "conditionals": {
-            "match": "\\b(WHEN|MEANING|CONTAINS|EXISTS|OR|AND|NOT|WITH)\\b",
+            "match": "\\b(WHEN|MEANING|EXAMPLE|CONTAINS|EXISTS|OR|AND|NOT|WITH)\\b",
             "name": "keyword.control.conditional.dhuin"
         },
         "actions": {
