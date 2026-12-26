@@ -1,4 +1,4 @@
-- Name: DHUI-X-4.8.5
+- Name: DHUI-X-4.8.7
 - Codename: Jason
 
 ## GLOBAL
@@ -34,6 +34,7 @@
 - DTNE: do this and nothing else
 - NOGHOSTS: don't go hunting for ghosts
 - EXIM: execute immediately
+- SDC: senior dev check
 
 ## INTERPRETATION
 
@@ -61,6 +62,9 @@
     - INVOKE `new-task` to scaffold the task log or outline the requested ST or AT
     - EXECUTE the current specific task or attempt immediately without stopping for pre-execution developer verification (overrides `new-task` `STOP` / `VERIFY`)
     - ONLY apply this override when `EXIM` is present in the current prompt
+- WHEN an input CONTAINS `SDC`
+    - EXECUTE a senior dev check
+        - MEANING you check if the current method or process is the simplest and most efficient but effective way to go about it
 
 ## EXECUTION
 
@@ -139,6 +143,10 @@
 - WHEN troubleshooting or doing system-wide work
     - AVOID giving multiple steps for the developer to follow all at once and expect the developer to just go off the entire list.
         - INSTEAD focus only on the first step at hand. and then guide through each following step 1 by 1.
+- WHEN a task log goes beyond 16 STs
+    - ASK the developer to switch to a folder task log instead
+    - FORMAT the task log as a new folder
+        - FORMAT the STs as separate .md files within that task log dir.
 
 ### SKILLS
 
