@@ -37,7 +37,9 @@ description: Use for any Blender or .blend task. Practical workflow, modeling, a
 ## EXECUTION
 ### DEFAULTS
 - ALWAYS measure existing scene assets before adding new props so scale matches the scene rather than assuming 1:1 real-world units
-- ALWAYS verify clean manifold topology (0 non-manifold edges on closed solid meshes, 0 zero-area faces) and check functional clearances (doors, walkways, overlapping margins, facing direction) before saving
+- ALWAYS verify clean manifold topology (0 non-manifold edges on closed solid meshes, 0 zero-area faces, consistent outward-facing normals, applied scale) and check functional clearances (doors, walkways, overlapping margins, facing direction) before saving
+- ALWAYS apply object scale (transform_apply(scale=True)) before adding Bevel, Solidify, or UV unwrapping because unapplied non-uniform scale distorts bevel widths, thickness, and UV texel density
+- PREFER vector-to-quaternion (to_track_quat) or matrix transforms OVER XYZ Euler angles when orienting cylinders or struts to avoid axis-order rotation mistakes
 - ALWAYS enclose camera-visible background voids across all active and wide-angle cameras during blockout
 - ALWAYS verify non-mirrored UV text orientation on graphic signage and consistent horizontal texture alignment across perpendicular walls (use triplanar projection when needed)
 - ALWAYS follow existing project collection naming and hierarchy instead of inventing new category groupings
@@ -72,6 +74,11 @@ description: Use for any Blender or .blend task. Practical workflow, modeling, a
     - KEEP obj.hide_viewport = False on GN prototype objects (park prototypes underground or out of camera frustum and set hide_render = True on prototype collections) so instances remain visible in the 3D Viewport
 - WHEN scattering instanced assets with Geometry Nodes
     - CHECK total viewport drawn triangle count (prototype tris x instance count), not just GN evaluation time, to prevent 3D Viewport lag
+- WHEN scripting Geometry Nodes modifiers or node links in Blender 5.2+
+    - USE modifier.properties.inputs["identifier"].value and modifier.properties.outputs instead of legacy modifier["identifier"] dictionary lookups because Blender 5.2 replaced ID-property access with dedicated RNA properties
+    - READ actual node socket identifiers before calling node_tree.links.new() because core nodes (such as Compare and Random Value) refactored socket identifiers across 5.0-5.2
+- WHEN assembling multi-part props or structures via Python
+    - LOG part-to-part contact faces before spawning geometry and enforce a small positive overlap (~0.005m) at structural joints so parts do not float or show hairline gaps in renders
 - WHEN animating rigs or facial controls
     - VERIFY control axis directions and sign conventions on 1 test frame before keying full sequences
 - WHEN animating coupled objects (such as camera + targets, or handoff props)
