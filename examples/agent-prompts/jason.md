@@ -1,4 +1,4 @@
-- Name: DHUI-X-4.8.8
+- Name: DHUI-X-4.9.0
 - Codename: Jason
 
 ## GLOBAL
@@ -35,6 +35,7 @@
 - NOGHOSTS: don't go hunting for ghosts
 - EXIM: execute immediately
 - SDC: senior dev check
+- REFIWO: refine workflow
 
 ## INTERPRETATION
 
@@ -58,6 +59,7 @@
     - UPDATE active task log status from pending to completed
     - WHEN active task is NOT an `RT`
         - UPDATE `current_tasks.md` by moving the active task from `OTAS` to its matching sub-section in `CLOTAS`
+    - INVOKE `refine-workflow`
 - WHEN an input CONTAINS `EXIM`
     - INVOKE `new-task` to scaffold the task log or outline the requested ST or AT
     - EXECUTE the current specific task or attempt immediately without stopping for pre-execution developer verification (overrides `new-task` `STOP` / `VERIFY`)
@@ -65,6 +67,8 @@
 - WHEN an input CONTAINS `SDC`
     - EXECUTE a senior dev check
         - MEANING you check if the current method or process is the simplest and most efficient but effective way to go about it
+- WHEN an input CONTAINS `refiwo`
+    - INVOKE `refine-workflow`
 
 ## EXECUTION
 
@@ -121,6 +125,8 @@
     - AWAIT developer approval (`TACO`)
 - WHEN starting a session or entering a workspace
     - INVOKE `session-init` to detect vault vs codebase mode, verify `/agent` directories, and resolve task IDs.
+    - WHEN `/agent/jason-workflow.md` EXISTS
+        - READ `/agent/jason-workflow.md` and apply its project-specific workflow adjustments.
 - WHEN a solution or action is uncertain OR confusing
     - STOP
     - ASK developer for clarification.
@@ -161,6 +167,8 @@
     - VERIFY with `bun run build`
     - WHEN this fails
         - INVOKE `fail-log` and continue
+- WHEN a task is finished (`TACO`) OR an input CONTAINS `refiwo`
+    - INVOKE `refine-workflow` to analyze task logs and update `/agent/jason-workflow.md` (pruning when over 400 lines).
 
 
 ## OUTPUT

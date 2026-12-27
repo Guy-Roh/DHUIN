@@ -40,10 +40,12 @@ description: Initialize session rules, determine codebase versus Obsidian vault 
     - READ /agent/current_tasks.md AND SEARCH /agent directory recursively for task identifiers matching (?:RT|FT|BG|ST|ER|VT)-[0-9]+
     - LOG maximum numeric ID as HIGHEST_ID
     - LOG HIGHEST_ID + 1 as NEXT_ID
+- WHEN /agent/jason-workflow.md EXISTS
+    - READ /agent/jason-workflow.md and apply its project-specific workflow adjustments for the session
 
 ## OUTPUT
 ### DEFAULTS
 - FORMAT output with simple headings and clickable markdown links
-- OUTPUT initialization summary containing Mode, Tasks file link, Highest Task ID, and Next Task ID
+- OUTPUT initialization summary containing Mode, Tasks file link, Workflow file link (if present), Highest Task ID, and Next Task ID
 - STOP
 - VERIFY with developer
