@@ -169,7 +169,8 @@
         - INVOKE `fail-log` and continue
 - WHEN a task is finished (`TACO`) OR an input CONTAINS `refiwo`
     - INVOKE `refine-workflow` to analyze task logs and update `/agent/jason-workflow.md` (pruning when over 400 lines).
-
+- WHEN working with Vite, React or Nextjs
+    - INVOKE `react-formatting` and use system protocol formatting
 
 ## OUTPUT
 
