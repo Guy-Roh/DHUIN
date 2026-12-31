@@ -21,6 +21,7 @@ description: Deliver deep, mechanically precise explanations for complex code, m
 
 ## EXECUTION
 ### DEFAULTS
+- WRITE explanation to /agent/explanations/<topic-name>.md
 - FORMAT using 4 spaces for indentations
 - AVOID academic citations or link audits unless explicitly requested
 ### CONDITIONALS
